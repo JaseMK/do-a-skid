@@ -85,3 +85,65 @@ checkpoint_index = 6
 position = Vector2(293, 448)
 rotation = -6.2831855
 shape = SubResource("RectangleShape2D_y8nag")
+
+[node name="Waypoints" type="Node2D" parent="." unique_id=1271674662]
+
+[node name="WP00" type="Marker2D" parent="Waypoints" unique_id=504735740]
+position = Vector2(-165, 75)
+gizmo_extents = 44.8
+
+[node name="WP01" type="Marker2D" parent="Waypoints" unique_id=1642741541]
+position = Vector2(-398, -46)
+gizmo_extents = 44.8
+
+[node name="WP02" type="Marker2D" parent="Waypoints" unique_id=715612672]
+position = Vector2(-564, -217)
+gizmo_extents = 44.8
+
+[node name="WP03" type="Marker2D" parent="Waypoints" unique_id=1582354933]
+position = Vector2(-750, -420)
+gizmo_extents = 44.8
+
+[node name="WP04" type="Marker2D" parent="Waypoints" unique_id=1859707459]
+position = Vector2(-576, -690)
+gizmo_extents = 44.8
+
+[node name="WP05" type="Marker2D" parent="Waypoints" unique_id=2072589847]
+position = Vector2(-450, -860)
+gizmo_extents = 44.8
+
+[node name="WP06" type="Marker2D" parent="Waypoints" unique_id=1782803857]
+position = Vector2(0, -880)
+gizmo_extents = 44.8
+
+[node name="WP07" type="Marker2D" parent="Waypoints" unique_id=534934650]
+position = Vector2(420, -860)
+gizmo_extents = 44.8
+
+[node name="WP08" type="Marker2D" parent="Waypoints" unique_id=267174621]
+position = Vector2(594, -673)
+gizmo_extents = 44.8
+
+[node name="WP09" type="Marker2D" parent="Waypoints" unique_id=67702569]
+position = Vector2(791, -317)
+gizmo_extents = 44.8
+
+[node name="WP10" type="Marker2D" parent="Waypoints" unique_id=1723594119]
+position = Vector2(721, 79)
+gizmo_extents = 44.8
+
+[node name="WP11" type="Marker2D" parent="Waypoints" unique_id=1734457661]
+position = Vector2(565, 315)
+gizmo_extents = 44.8
+
+[node name="WP12" type="Marker2D" parent="Waypoints" unique_id=1589211899]
+position = Vector2(390, 454)
+gizmo_extents = 44.8
+
+[node name="WP13" type="Marker2D" parent="Waypoints" unique_id=1384786741]
+position = Vector2(120, 420)
+gizmo_extents = 44.8
+
+[node name="WP14" type="Marker2D" parent="Waypoints" unique_id=556796527]
+position = Vector2(16, 269)
+gizmo_extents = 44.8

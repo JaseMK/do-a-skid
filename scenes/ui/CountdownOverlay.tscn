@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://countdown_overlay_v1"]
+
+[ext_resource type="Script" path="res://scripts/ui/CountdownOverlay.gd" id="1"]
+
+[node name="CountdownOverlay" type="CanvasLayer"]
+script = ExtResource("1")

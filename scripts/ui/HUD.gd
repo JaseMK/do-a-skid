@@ -9,7 +9,7 @@ var _time_label: Label
 var _best_label: Label
 
 var _lap_time: float = 0.0
-var _best_lap: float = INF
+var best_lap: float = INF
 var _timing: bool = false
 var _race_done: bool = false
 var _total_laps: int = 3
@@ -65,15 +65,15 @@ func _on_lap_started(lap: int) -> void:
 
 
 func _on_lap_completed(_lap: int) -> void:
-	if _lap_time < _best_lap:
-		_best_lap = _lap_time
-		_best_label.text = "BEST  " + _format_time(_best_lap)
+	if _lap_time < best_lap:
+		best_lap = _lap_time
+		_best_label.text = "BEST  " + _format_time(best_lap)
 
 
 func _on_race_finished() -> void:
-	if _lap_time < _best_lap:
-		_best_lap = _lap_time
-		_best_label.text = "BEST  " + _format_time(_best_lap)
+	if _lap_time < best_lap:
+		best_lap = _lap_time
+		_best_label.text = "BEST  " + _format_time(best_lap)
 	_timing = false
 	_lap_label.text = "FINISHED!"
 	_race_done = true

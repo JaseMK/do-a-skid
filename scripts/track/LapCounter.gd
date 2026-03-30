@@ -9,7 +9,7 @@ extends Node2D
 ## Flow: car starts before the line. The first crossing of checkpoint 0
 ## begins lap 1 (emits lap_started). Subsequent crossings complete laps.
 
-@export var total_laps: int = 3
+@export var total_laps: int = 6
 
 signal lap_started(lap: int)          ## fires when a new lap begins
 signal lap_completed(lap: int)        ## fires when a lap is finished

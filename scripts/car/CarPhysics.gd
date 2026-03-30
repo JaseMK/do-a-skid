@@ -41,6 +41,7 @@ extends RigidBody2D
 var current_grip: float = 1.0
 var forward_speed: float = 0.0  ## Signed: positive = moving forward
 var lateral_speed: float = 0.0  ## Signed: positive = sliding right
+var locked: bool = false         ## When true, all input is suppressed (countdown / race end)
 
 # --- External references (set from parent scene after instantiate) ---
 var skidmark_layer: SkidmarkLayer = null
@@ -60,8 +61,13 @@ func _ready() -> void:
 	angular_damp = 12.0
 	lock_rotation = false
 	can_sleep = false  # prevent physics engine sleeping the body (would stop _integrate_forces)
+	collision_layer = 1  # all cars live on layer 1 so they collide with each other
+	collision_mask  = 3  # detect other cars (layer 1) and walls (layer 2)
 
-	_input_handler = $PlayerInput
+	for child in get_children():
+		if child.has_method("get_throttle"):
+			_input_handler = child
+			break
 	_skidmark_emitter = $SkidmarkEmitter
 	_skidmark_emitter.skidmark_layer = skidmark_layer
 
@@ -77,9 +83,14 @@ func _physics_process(_delta: float) -> void:
 		push_error("CarPhysics: _input_handler is null — PlayerInput node missing?")
 		return
 	# Cache inputs so _integrate_forces can read them safely
-	_throttle = _input_handler.get_throttle()
-	_brake = _input_handler.get_brake()
-	_steer = _input_handler.get_steer()
+	if locked:
+		_throttle = 0.0
+		_brake = 0.0
+		_steer = 0.0
+	else:
+		_throttle = _input_handler.get_throttle()
+		_brake = _input_handler.get_brake()
+		_steer = _input_handler.get_steer()
 	# Query surface grip here (main thread, safe to access scene nodes)
 	current_grip = _get_surface_grip(global_position)
 
