@@ -3,6 +3,8 @@
 [ext_resource type="TileSet" uid="uid://xc7iqoin156c" path="res://assets/tilesets/track_tileset.tres" id="1"]
 [ext_resource type="Script" uid="uid://ciicfdkqytirq" path="res://scripts/track/LapCounter.gd" id="2_dy7hr"]
 [ext_resource type="Script" uid="uid://bl5qrqc5oh25q" path="res://scripts/track/Checkpoint.gd" id="3_dy7hr"]
+[ext_resource type="PackedScene" path="res://scenes/track/TyreStack.tscn" id="4_y8nag"]
+[ext_resource type="PackedScene" path="res://scenes/track/Barrier.tscn" id="5_63sxr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y8nag"]
 size = Vector2(69, 437)
@@ -147,3 +149,115 @@ gizmo_extents = 44.8
 [node name="WP14" type="Marker2D" parent="Waypoints" unique_id=556796527]
 position = Vector2(-29, 246)
 gizmo_extents = 44.8
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=962325571]
+
+[node name="TyreStack" parent="." unique_id=627708552 instance=ExtResource("4_y8nag")]
+position = Vector2(-465, -419)
+
+[node name="TyreStack2" parent="." unique_id=1712688844 instance=ExtResource("4_y8nag")]
+position = Vector2(-948, -419)
+
+[node name="TyreStack3" parent="." unique_id=13621623 instance=ExtResource("4_y8nag")]
+position = Vector2(-464, -301)
+
+[node name="TyreStack4" parent="." unique_id=1850849231 instance=ExtResource("4_y8nag")]
+position = Vector2(-318, -279)
+
+[node name="TyreStack5" parent="." unique_id=37860429 instance=ExtResource("4_y8nag")]
+position = Vector2(-279, 154)
+
+[node name="TyreStack6" parent="." unique_id=1536408962 instance=ExtResource("4_y8nag")]
+position = Vector2(-467, -606)
+
+[node name="TyreStack7" parent="." unique_id=2024312470 instance=ExtResource("4_y8nag")]
+position = Vector2(471, -603)
+
+[node name="TyreStack8" parent="." unique_id=272869450 instance=ExtResource("4_y8nag")]
+position = Vector2(476, -454)
+
+[node name="TyreStack9" parent="." unique_id=129353108 instance=ExtResource("4_y8nag")]
+position = Vector2(486, 223)
+
+[node name="TyreStack10" parent="." unique_id=1447367752 instance=ExtResource("4_y8nag")]
+position = Vector2(157, 223)
+
+[node name="TyreStack11" parent="." unique_id=282074278 instance=ExtResource("4_y8nag")]
+position = Vector2(291, 682)
+
+[node name="TyreStack12" parent="." unique_id=2107845765 instance=ExtResource("4_y8nag")]
+position = Vector2(142, 681)
+
+[node name="TyreStack13" parent="." unique_id=1696959663 instance=ExtResource("4_y8nag")]
+position = Vector2(933, 218)
+
+[node name="TyreStack14" parent="." unique_id=1792715220 instance=ExtResource("4_y8nag")]
+position = Vector2(929, -454)
+
+[node name="TyreStack15" parent="." unique_id=391368274 instance=ExtResource("4_y8nag")]
+position = Vector2(-377, -1068)
+rotation = 1.5707964
+
+[node name="TyreStack17" parent="." unique_id=2004334961 instance=ExtResource("4_y8nag")]
+position = Vector2(997, 219.99998)
+rotation = 1.5707964
+
+[node name="TyreStack18" parent="." unique_id=935818289 instance=ExtResource("4_y8nag")]
+position = Vector2(992.00006, -453)
+rotation = 1.5707964
+
+[node name="TyreStack16" parent="." unique_id=850270231 instance=ExtResource("4_y8nag")]
+position = Vector2(466, -1060)
+rotation = 1.5707964
+
+[node name="Barrier" parent="." unique_id=1249945800 instance=ExtResource("5_63sxr")]
+position = Vector2(286, -577)
+
+[node name="Barrier2" parent="." unique_id=539221321 instance=ExtResource("5_63sxr")]
+position = Vector2(46, -575)
+
+[node name="Barrier3" parent="." unique_id=1616451066 instance=ExtResource("5_63sxr")]
+position = Vector2(-211, -574)
+
+[node name="Barrier10" parent="." unique_id=611007145 instance=ExtResource("5_63sxr")]
+position = Vector2(481, 765)
+rotation = -3.1415925
+
+[node name="Barrier6" parent="." unique_id=430181991 instance=ExtResource("5_63sxr")]
+position = Vector2(1040, -360)
+rotation = 1.5707964
+
+[node name="Barrier7" parent="." unique_id=752621528 instance=ExtResource("5_63sxr")]
+position = Vector2(1041, 113)
+rotation = 1.5707964
+
+[node name="Barrier5" parent="." unique_id=783483225 instance=ExtResource("5_63sxr")]
+position = Vector2(492, 22)
+rotation = 1.5707964
+
+[node name="Barrier8" parent="." unique_id=1743621417 instance=ExtResource("5_63sxr")]
+position = Vector2(-267, 317)
+rotation = 1.5707964
+
+[node name="Barrier9" parent="." unique_id=1191281068 instance=ExtResource("5_63sxr")]
+position = Vector2(1038, -129)
+rotation = 1.5707964
+
+[node name="Barrier4" parent="." unique_id=1796839975 instance=ExtResource("5_63sxr")]
+position = Vector2(150.00002, 24)
+rotation = 1.5707964
+
+[node name="Barrier11" parent="." unique_id=1905645625 instance=ExtResource("5_63sxr")]
+position = Vector2(620, -1152)
+
+[node name="Barrier12" parent="." unique_id=791949655 instance=ExtResource("5_63sxr")]
+position = Vector2(-535, -1152)
+
+[node name="Barrier13" parent="." unique_id=1784847019 instance=ExtResource("5_63sxr")]
+position = Vector2(-21, -1153)
+
+[node name="Barrier14" parent="." unique_id=1243029027 instance=ExtResource("5_63sxr")]
+position = Vector2(-252, -1153)
+
+[node name="Barrier15" parent="." unique_id=294892376 instance=ExtResource("5_63sxr")]
+position = Vector2(202, -1154)
