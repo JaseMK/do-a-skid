@@ -1,0 +1,8 @@
+# Godot generated files
+.godot/
+*.import
+
+# Editor/tool files
+.claude/
+screenshots/
+PLAN.md

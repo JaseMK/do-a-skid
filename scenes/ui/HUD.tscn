@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://chud_scene_v1"]
+
+[ext_resource type="Script" path="res://scripts/ui/HUD.gd" id="1"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1")

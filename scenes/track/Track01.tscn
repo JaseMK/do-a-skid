@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://d1xb2tgg8p6"]
+
+[ext_resource type="TileSet" uid="uid://xc7iqoin156c" path="res://assets/tilesets/track_tileset.tres" id="1"]
+[ext_resource type="Script" uid="uid://ciicfdkqytirq" path="res://scripts/track/LapCounter.gd" id="2_dy7hr"]
+[ext_resource type="Script" uid="uid://bl5qrqc5oh25q" path="res://scripts/track/Checkpoint.gd" id="3_dy7hr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y8nag"]
+size = Vector2(69, 437)
+
+[node name="Track01" type="Node2D" unique_id=427299814]
+
+[node name="TileMap" type="TileMap" parent="." unique_id=1205952819]
+scale = Vector2(4, 4)
+tile_set = ExtResource("1")
+format = 2
+layer_0/tile_data = PackedInt32Array(-524296, 0, 0, -458760, 0, 1, -393224, 0, 2, -327688, 0, 3, -262152, 0, 4, -196616, 0, 5, -131080, 0, 6, -65544, 0, 7, -8, 0, 8, 65528, 0, 9, 131064, 0, 10, 196600, 0, 11, 262136, 0, 12, 327672, 0, 13, 393208, 0, 14, -524295, 65536, 0, -458759, 65536, 1, -393223, 65536, 2, -327687, 65536, 3, -262151, 65536, 4, -196615, 65536, 5, -131079, 65536, 6, -65543, 65536, 7, -7, 65536, 8, 65529, 65536, 9, 131065, 65536, 10, 196601, 65536, 11, 262137, 65536, 12, 327673, 65536, 13, 393209, 65536, 14, -524294, 131072, 0, -458758, 131072, 1, -393222, 131072, 2, -327686, 131072, 3, -262150, 131072, 4, -196614, 131072, 5, -131078, 131072, 6, -65542, 131072, 7, -6, 131072, 8, 65530, 131072, 9, 131066, 131072, 10, 196602, 131072, 11, 262138, 131072, 12, 327674, 131072, 13, 393210, 131072, 14, -524293, 196608, 0, -458757, 196608, 1, -393221, 196608, 2, -327685, 196608, 3, -262149, 196608, 4, -196613, 196608, 5, -131077, 196608, 6, -65541, 196608, 7, -5, 196608, 8, 65531, 196608, 9, 131067, 196608, 10, 196603, 196608, 11, 262139, 196608, 12, 327675, 196608, 13, 393211, 196608, 14, -524292, 262144, 0, -458756, 262144, 1, -393220, 262144, 2, -327684, 262144, 3, -262148, 262144, 4, -196612, 262144, 5, -131076, 262144, 6, -65540, 262144, 7, -4, 262144, 8, 65532, 262144, 9, 131068, 262144, 10, 196604, 262144, 11, 262140, 262144, 12, 327676, 262144, 13, 393212, 262144, 14, -524291, 327680, 0, -458755, 327680, 1, -393219, 327680, 2, -327683, 327680, 3, -262147, 327680, 4, -196611, 327680, 5, -131075, 327680, 6, -65539, 327680, 7, -3, 327680, 8, 65533, 327680, 9, 131069, 327680, 10, 196605, 327680, 11, 262141, 327680, 12, 327677, 327680, 13, 393213, 327680, 14, -524290, 393216, 0, -458754, 393216, 1, -393218, 393216, 2, -327682, 393216, 3, -262146, 393216, 4, -196610, 393216, 5, -131074, 393216, 6, -65538, 393216, 7, -2, 393216, 8, 65534, 393216, 9, 131070, 393216, 10, 196606, 393216, 11, 262142, 393216, 12, 327678, 393216, 13, 393214, 393216, 14, -524289, 458752, 0, -458753, 458752, 1, -393217, 458752, 2, -327681, 458752, 3, -262145, 458752, 4, -196609, 458752, 5, -131073, 458752, 6, -65537, 458752, 7, -1, 458752, 8, 65535, 458752, 9, 131071, 458752, 10, 196607, 458752, 11, 262143, 458752, 12, 327679, 458752, 13, 393215, 458752, 14, -589824, 524288, 0, -524288, 524288, 1, -458752, 524288, 2, -393216, 524288, 3, -327680, 524288, 4, -262144, 524288, 5, -196608, 524288, 6, -131072, 524288, 7, -65536, 524288, 8, 0, 524288, 9, 65536, 524288, 10, 131072, 524288, 11, 196608, 524288, 12, 262144, 524288, 13, 327680, 524288, 14, -589823, 589824, 0, -524287, 589824, 1, -458751, 589824, 2, -393215, 589824, 3, -327679, 589824, 4, -262143, 589824, 5, -196607, 589824, 6, -131071, 589824, 7, -65535, 589824, 8, 1, 589824, 9, 65537, 589824, 10, 131073, 589824, 11, 196609, 589824, 12, 262145, 589824, 13, 327681, 589824, 14, -589822, 655360, 0, -524286, 655360, 1, -458750, 655360, 2, -393214, 655360, 3, -327678, 655360, 4, -262142, 655360, 5, -196606, 655360, 6, -131070, 655360, 7, -65534, 655360, 8, 2, 655360, 9, 65538, 655360, 10, 131074, 655360, 11, 196610, 655360, 12, 262146, 655360, 13, 327682, 655360, 14, -589821, 720896, 0, -524285, 720896, 1, -458749, 720896, 2, -393213, 720896, 3, -327677, 720896, 4, -262141, 720896, 5, -196605, 720896, 6, -131069, 720896, 7, -65533, 720896, 8, 3, 720896, 9, 65539, 720896, 10, 131075, 720896, 11, 196611, 720896, 12, 262147, 720896, 13, 327683, 720896, 14, -589820, 786432, 0, -524284, 786432, 1, -458748, 786432, 2, -393212, 786432, 3, -327676, 786432, 4, -262140, 786432, 5, -196604, 786432, 6, -131068, 786432, 7, -65532, 786432, 8, 4, 786432, 9, 65540, 786432, 10, 131076, 786432, 11, 196612, 786432, 12, 262148, 786432, 13, 327684, 786432, 14, -589819, 851968, 0, -524283, 851968, 1, -458747, 851968, 2, -393211, 851968, 3, -327675, 851968, 4, -262139, 851968, 5, -196603, 851968, 6, -131067, 851968, 7, -65531, 851968, 8, 5, 851968, 9, 65541, 851968, 10, 131077, 851968, 11, 196613, 851968, 12, 262149, 851968, 13, 327685, 851968, 14, -589818, 917504, 0, -524282, 917504, 1, -458746, 917504, 2, -393210, 917504, 3, -327674, 917504, 4, -262138, 917504, 5, -196602, 917504, 6, -131066, 917504, 7, -65530, 917504, 8, 6, 917504, 9, 65542, 917504, 10, 131078, 917504, 11, 196614, 917504, 12, 262150, 917504, 13, 327686, 917504, 14, -589817, 983040, 0, -524281, 983040, 1, -458745, 983040, 2, -393209, 983040, 3, -327673, 983040, 4, -262137, 983040, 5, -196601, 983040, 6, -131065, 983040, 7, -65529, 983040, 8, 7, 983040, 9, 65543, 983040, 10, 131079, 983040, 11, 196615, 983040, 12, 262151, 983040, 13, 327687, 983040, 14)
+metadata/grip = 1.0
+
+[node name="Checkpoints" type="Node2D" parent="." unique_id=2103514050]
+script = ExtResource("2_dy7hr")
+
+[node name="Checkpoint0" type="Area2D" parent="Checkpoints" unique_id=863327831]
+script = ExtResource("3_dy7hr")
+
+[node name="CheckpointCollision" type="CollisionShape2D" parent="Checkpoints/Checkpoint0" unique_id=1024258966]
+position = Vector2(-318.5, -62.5)
+shape = SubResource("RectangleShape2D_y8nag")
+
+[node name="Line2D" type="Line2D" parent="Checkpoints/Checkpoint0" unique_id=503452140]
+points = PackedVector2Array(-318, -227, -318, 100)
+width = 4.0
+default_color = Color(0.8980392, 1, 0.078431375, 1)
+
+[node name="Checkpoint1" type="Area2D" parent="Checkpoints" unique_id=605881443]
+script = ExtResource("3_dy7hr")
+checkpoint_index = 1
+
+[node name="CheckpointCollision" type="CollisionShape2D" parent="Checkpoints/Checkpoint1" unique_id=415045314]
+position = Vector2(-697, -421)
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_y8nag")
+
+[node name="Checkpoint2" type="Area2D" parent="Checkpoints" unique_id=645828824]
+script = ExtResource("3_dy7hr")
+checkpoint_index = 2
+
+[node name="CheckpointCollision" type="CollisionShape2D" parent="Checkpoints/Checkpoint2" unique_id=1255495508]
+position = Vector2(-377, -827)
+rotation = -6.2831855
+shape = SubResource("RectangleShape2D_y8nag")
+
+[node name="Checkpoint3" type="Area2D" parent="Checkpoints" unique_id=654407354]
+script = ExtResource("3_dy7hr")
+checkpoint_index = 3
+
+[node name="CheckpointCollision" type="CollisionShape2D" parent="Checkpoints/Checkpoint3" unique_id=91801453]
+position = Vector2(468, -828)
+rotation = -6.2831855
+shape = SubResource("RectangleShape2D_y8nag")
+
+[node name="Checkpoint4" type="Area2D" parent="Checkpoints" unique_id=1301500680]
+script = ExtResource("3_dy7hr")
+checkpoint_index = 4
+
+[node name="CheckpointCollision" type="CollisionShape2D" parent="Checkpoints/Checkpoint4" unique_id=1521318340]
+position = Vector2(706, -458)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_y8nag")
+
+[node name="Checkpoint5" type="Area2D" parent="Checkpoints" unique_id=641787155]
+script = ExtResource("3_dy7hr")
+checkpoint_index = 5
+
+[node name="CheckpointCollision" type="CollisionShape2D" parent="Checkpoints/Checkpoint5" unique_id=701132669]
+position = Vector2(706, 209)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_y8nag")
+
+[node name="Checkpoint6" type="Area2D" parent="Checkpoints" unique_id=782532520]
+position = Vector2(-4, 9)
+script = ExtResource("3_dy7hr")
+checkpoint_index = 6
+
+[node name="CheckpointCollision" type="CollisionShape2D" parent="Checkpoints/Checkpoint6" unique_id=934872980]
+position = Vector2(293, 448)
+rotation = -6.2831855
+shape = SubResource("RectangleShape2D_y8nag")

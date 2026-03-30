@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bdijvpw8oqrfl"]
+
+[ext_resource type="Script" uid="uid://duiaex17p0a7d" path="res://scripts/game/Game.gd" id="1"]
+[ext_resource type="Script" uid="uid://nyasyucuhkge" path="res://scripts/skidmarks/SkidmarkLayer.gd" id="2"]
+
+[node name="Game" type="Node2D" unique_id=959684217]
+script = ExtResource("1")
+
+[node name="SkidmarkLayer" type="Node2D" parent="." unique_id=408982795]
+z_index = 1
+script = ExtResource("2")
