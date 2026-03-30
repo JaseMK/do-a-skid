@@ -1,11 +1,9 @@
 class_name ResultsScreen
 extends CanvasLayer
 
-## Shown when the race ends. Displays total time and best lap.
-## Purely a display component — RaceManager handles the restart input.
+## Race results overlay. Call show_results() when the race ends.
 
-var _total_label: Label
-var _best_label: Label
+var _content_label: Label
 
 
 func _ready() -> void:
@@ -13,45 +11,40 @@ func _ready() -> void:
 
 	var bg := ColorRect.new()
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0.0, 0.0, 0.0, 0.72)
+	bg.color = Color(0.0, 0.0, 0.0, 0.78)
 	add_child(bg)
 
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(root)
 
-	_make_label(root, "RACE FINISHED", 54, Color(1.0, 0.9, 0.1), -130)
-	_total_label  = _make_label(root, "",              36, Color.WHITE,             -40)
-	_best_label   = _make_label(root, "",              30, Color(0.6, 1.0, 0.6),    20)
-	_make_label(root, "ENTER / SPACE  to restart",     22, Color(0.6, 0.6, 0.6),    110)
+	_content_label = Label.new()
+	_content_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_content_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_content_label.vertical_alignment   = VERTICAL_ALIGNMENT_CENTER
+	_content_label.add_theme_font_size_override("font_size", 28)
+	_content_label.add_theme_color_override("font_color", Color.WHITE)
+	_content_label.add_theme_constant_override("outline_size", 3)
+	_content_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	root.add_child(_content_label)
 
 
-func show_results(total_time: float, best_lap: float) -> void:
+func show_results(total_time: float, results: Array) -> void:
+	## results: Array of dicts sorted by finishing position.
+	## Each dict: { label, laps_done, best_lap (float, INF if none) }
 	visible = true
-	_total_label.text = "TOTAL TIME   " + _format_time(total_time)
-	_best_label.text  = "BEST LAP     " + (_format_time(best_lap) if best_lap < INF else "--:--.--")
 
+	var text := "RACE FINISHED\n"
+	text += "Total time:  %s\n\n" % _format_time(total_time)
 
-func _make_label(parent: Control, text: String, font_size: int, color: Color, y_offset: float) -> Label:
-	var lbl := Label.new()
-	lbl.text = text
-	lbl.custom_minimum_size = Vector2(900, 0)
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", font_size)
-	lbl.add_theme_color_override("font_color", color)
-	lbl.add_theme_constant_override("outline_size", 4)
-	lbl.add_theme_color_override("font_outline_color", Color.BLACK)
-	# Anchor to centre of screen, offset vertically
-	lbl.anchor_left   = 0.5
-	lbl.anchor_right  = 0.5
-	lbl.anchor_top    = 0.5
-	lbl.anchor_bottom = 0.5
-	lbl.offset_left   = -450
-	lbl.offset_right  = 450
-	lbl.offset_top    = y_offset
-	lbl.offset_bottom = y_offset + font_size + 8
-	parent.add_child(lbl)
-	return lbl
+	for i in results.size():
+		var r: Dictionary = results[i]
+		var best_str := _format_time(r["best_lap"]) if r["best_lap"] < INF else "--:--.--"
+		var status := "Finished" if i == 0 else "Lap %d" % r["laps_done"]
+		text += "P%d  %-8s  %-10s  Best %s\n" % [i + 1, r["label"], status, best_str]
+
+	text += "\nENTER / SPACE  to restart"
+	_content_label.text = text
 
 
 func _format_time(t: float) -> String:

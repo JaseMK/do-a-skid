@@ -8,6 +8,10 @@ extends Node
 ## Steering gain — higher = more aggressive corrections, but can cause weaving.
 @export var steer_gain: float = 2.8
 
+## How many waypoints ahead to scan for upcoming corners.
+## Higher values = braking begins earlier. 3–5 is a good range.
+@export var lookahead_count: int = 4
+
 ## Rubber band — how strongly the AI car chases the leader when left behind.
 ## 0.0 = no effect. 0.15 = subtle. 0.4 = very aggressive catch-up.
 @export var rubber_band_strength: float = 0.15
@@ -60,12 +64,17 @@ func get_steer() -> float:
 
 func get_throttle() -> float:
 	var sharpness := _corner_sharpness_ahead()
-	var throttle  := clampf(1.0 - sharpness * 2.0, 0.25, 1.0)
+	var speed_f   := _speed_factor()
+	# At higher speed, throttle is cut more aggressively before corners
+	var throttle  := clampf(1.0 - sharpness * (1.5 + speed_f * 2.5), 0.2, 1.0)
 	return clampf(throttle * (1.0 + _rubber_band_boost()), 0.0, 1.0)
 
 
 func get_brake() -> float:
-	return clampf(_corner_sharpness_ahead() - 0.45, 0.0, 1.0)
+	var sharpness := _corner_sharpness_ahead()
+	var speed_f   := _speed_factor()
+	# Brake proportional to both corner sharpness and how fast we're going
+	return clampf(sharpness * speed_f * 2.2 - 0.25, 0.0, 1.0)
 
 
 # --- Private ---
@@ -90,14 +99,26 @@ func _rubber_band_boost() -> float:
 
 
 func _corner_sharpness_ahead() -> float:
+	## Returns the sharpest corner within lookahead_count waypoints ahead.
 	if _waypoints.size() < 3:
 		return 0.0
-	var a := _current_wp
-	var b := (a + 1) % _waypoints.size()
-	var c := (a + 2) % _waypoints.size()
-	var dir1 := (_waypoints[b] - _waypoints[a]).normalized()
-	var dir2 := (_waypoints[c] - _waypoints[b]).normalized()
-	return clampf((1.0 - dir1.dot(dir2)) * 0.5, 0.0, 1.0)
+	var max_sharpness := 0.0
+	for i in lookahead_count:
+		var a := (_current_wp + i)     % _waypoints.size()
+		var b := (_current_wp + i + 1) % _waypoints.size()
+		var c := (_current_wp + i + 2) % _waypoints.size()
+		var dir1 := (_waypoints[b] - _waypoints[a]).normalized()
+		var dir2 := (_waypoints[c] - _waypoints[b]).normalized()
+		var s    := clampf((1.0 - dir1.dot(dir2)) * 0.5, 0.0, 1.0)
+		if s > max_sharpness:
+			max_sharpness = s
+	return max_sharpness
+
+
+func _speed_factor() -> float:
+	## 0.0 at rest, 1.0 at max_speed. Used to scale braking intensity.
+	var car := get_parent() as CarPhysics
+	return clampf(absf(car.forward_speed) / car.max_speed, 0.0, 1.0)
 
 
 func _start_at_nearest() -> void:

@@ -1,33 +1,37 @@
-[gd_scene format=3 uid="uid://ai_car_scene_v1"]
+[gd_scene format=3 uid="uid://c2b2pwjcm1dtv"]
 
 [ext_resource type="Script" uid="uid://dubk37vnvxo1y" path="res://scripts/car/CarPhysics.gd" id="1"]
-[ext_resource type="Script" uid="uid://aiinput_script_v1" path="res://scripts/car/AIInput.gd" id="2"]
+[ext_resource type="Script" uid="uid://cy2p0cmixahe1" path="res://scripts/car/AIInput.gd" id="2"]
 [ext_resource type="Script" uid="uid://c7jsuil3er63p" path="res://scripts/car/SkidmarkEmitter.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://br5l0lkpjatoh" path="res://assets/sprites/car2.png" id="4"]
 
 [sub_resource type="RectangleShape2D" id="CarShape"]
 size = Vector2(24, 40)
 
-[node name="AICar" type="RigidBody2D"]
+[node name="AICar" type="RigidBody2D" unique_id=721342440]
 z_index = 2
-collision_layer = 1
 collision_mask = 3
 gravity_scale = 0.0
 angular_damp = 12.0
 script = ExtResource("1")
+engine_force = 950.0
+max_speed = 750.0
+lateral_correction_strength = 0.2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1612597685]
 shape = SubResource("CarShape")
 
-[node name="Body" type="Polygon2D" parent="."]
-color = Color(0.18, 0.45, 0.82, 1)
-polygon = PackedVector2Array(-11, -20, 11, -20, 13, 0, 11, 20, -11, 20, -13, 0)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=223847291]
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("4")
 
-[node name="Nose" type="Polygon2D" parent="."]
-color = Color(1, 0.85, 0, 1)
-polygon = PackedVector2Array(0, -24, -7, -14, 7, -14)
-
-[node name="AIInput" type="Node" parent="."]
+[node name="AIInput" type="Node" parent="." unique_id=317649055]
 script = ExtResource("2")
+steer_gain = 5.8
+lookahead_count = 3
+rubber_band_distance = 300.0
+wander_strength = 0.01
 
-[node name="SkidmarkEmitter" type="Node" parent="."]
+[node name="SkidmarkEmitter" type="Node" parent="." unique_id=1706333659]
 script = ExtResource("3")

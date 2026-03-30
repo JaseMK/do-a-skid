@@ -6,7 +6,7 @@ extends Area2D
 
 @export var checkpoint_index: int = 0
 
-signal car_passed(index: int)
+signal car_passed(index: int, car: Node)
 
 
 func _ready() -> void:
@@ -19,4 +19,4 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node) -> void:
 	if body is CarPhysics:
-		car_passed.emit(checkpoint_index)
+		car_passed.emit(checkpoint_index, body)

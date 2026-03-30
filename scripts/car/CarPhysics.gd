@@ -31,6 +31,9 @@ extends RigidBody2D
 ## Leave at 1.0 — tarmac is the reference surface.
 ## Lowering this makes EVERYTHING more slidey without changing the dirt contrast.
 @export var tarmac_grip: float = 1.0
+## Bounciness on collision with other cars or walls (0.0 = dead stop, 1.0 = full elastic bounce).
+## Small values (0.1–0.2) give a satisfying nudge without chaos.
+@export var bounce: float = 0.7
 ## Dirt grip as a fraction of tarmac (0.0–1.0).
 ## Effective dirt correction = lateral_correction_strength * dirt_grip.
 ##   0.25 = noticeably slidey dirt, still some control
@@ -63,6 +66,9 @@ func _ready() -> void:
 	can_sleep = false  # prevent physics engine sleeping the body (would stop _integrate_forces)
 	collision_layer = 1  # all cars live on layer 1 so they collide with each other
 	collision_mask  = 3  # detect other cars (layer 1) and walls (layer 2)
+	var mat := PhysicsMaterial.new()
+	mat.bounce = bounce
+	physics_material_override = mat
 
 	for child in get_children():
 		if child.has_method("get_throttle"):

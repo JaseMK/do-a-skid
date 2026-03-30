@@ -1,12 +1,12 @@
 class_name HUD
 extends CanvasLayer
 
-## On-screen display: lap counter, current lap time, best lap time.
-## Call connect_to_lap_counter() after adding to the scene tree.
+## On-screen display: lap counter, lap timer, best lap time, race position.
 
 var _lap_label: Label
 var _time_label: Label
 var _best_label: Label
+var _position_label: Label
 
 var _lap_time: float = 0.0
 var best_lap: float = INF
@@ -29,6 +29,24 @@ func _ready() -> void:
 	_best_label = _make_label(root, "BEST  --:--.--", Vector2(20, 82), 18)
 	_best_label.add_theme_color_override("font_color", Color(0.65, 0.65, 0.65))
 
+	# Position indicator — top-right corner
+	_position_label = Label.new()
+	_position_label.text = ""
+	_position_label.anchor_left   = 1.0
+	_position_label.anchor_right  = 1.0
+	_position_label.anchor_top    = 0.0
+	_position_label.anchor_bottom = 0.0
+	_position_label.offset_left   = -220
+	_position_label.offset_right  = -20
+	_position_label.offset_top    = 16
+	_position_label.offset_bottom = 60
+	_position_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_position_label.add_theme_font_size_override("font_size", 26)
+	_position_label.add_theme_color_override("font_color", Color.WHITE)
+	_position_label.add_theme_constant_override("outline_size", 2)
+	_position_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	root.add_child(_position_label)
+
 
 func _make_label(parent: Control, text: String, pos: Vector2, font_size: int) -> Label:
 	var lbl := Label.new()
@@ -49,6 +67,10 @@ func connect_to_lap_counter(lc: Node) -> void:
 	lc.lap_completed.connect(_on_lap_completed)
 	lc.race_finished.connect(_on_race_finished)
 	_update_lap_label()
+
+
+func update_position(pos: int, total: int) -> void:
+	_position_label.text = "P%d / %d" % [pos, total]
 
 
 func _process(delta: float) -> void:
@@ -84,7 +106,7 @@ func _update_lap_label() -> void:
 
 
 func _format_time(t: float) -> String:
-	var mins := int(t / 60.0)
-	var secs := int(fmod(t, 60.0))
+	var mins   := int(t / 60.0)
+	var secs   := int(fmod(t, 60.0))
 	var centis := int(fmod(t, 1.0) * 100)
 	return "%d:%02d.%02d" % [mins, secs, centis]

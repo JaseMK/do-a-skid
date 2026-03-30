@@ -14,6 +14,7 @@ collision_mask = 3
 gravity_scale = 0.0
 angular_damp = 12.0
 script = ExtResource("1")
+engine_force = 650.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1606306558]
 shape = SubResource("CarShape")

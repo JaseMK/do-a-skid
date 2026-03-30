@@ -1,64 +1,91 @@
 class_name LapCounter
 extends Node2D
 
-## Manages lap counting for one car.
-## Place as parent of all Checkpoint nodes on the track.
-## Checkpoints must be numbered 0, 1, 2 ... N-1 in order around the circuit.
-## Checkpoint 0 is the start/finish line.
-##
-## Flow: car starts before the line. The first crossing of checkpoint 0
-## begins lap 1 (emits lap_started). Subsequent crossings complete laps.
+## Manages lap counting and timing for one car.
+## Scene-placed instance (player): sits as parent of Checkpoint nodes; _ready() auto-connects.
+## Programmatic instances (AI): call connect_to_checkpoint_node() after add_child().
+## Set tracked_car so the counter only responds to one specific car body.
 
 @export var total_laps: int = 6
 
-signal lap_started(lap: int)          ## fires when a new lap begins
-signal lap_completed(lap: int)        ## fires when a lap is finished
-signal race_finished()                ## fires when final lap is completed
-signal checkpoint_crossed(index: int) ## fires for any valid checkpoint
+signal lap_started(lap: int)
+signal lap_completed(lap: int)
+signal race_finished()
+signal checkpoint_crossed(index: int)
 
-var current_lap: int = 1   ## lap currently being driven (1-indexed)
+var current_lap: int = 1
+var tracked_car: Node = null   ## if set, ignore crossings by any other car
+var best_lap_time: float = INF ## best completed lap time in seconds
+var finished: bool = false     ## true once race_finished has been emitted
 
 var _checkpoint_count: int = 0
-var _next_expected: int = 0       ## start by waiting for the initial line crossing
+var _next_expected: int = 0
 var _intermediate_crossed: int = 0
-var _pre_race: bool = true        ## true until the car first crosses the start line
+var _pre_race: bool = true
+var _lap_timer: float = 0.0
+var _timing: bool = false
 
 
 func _ready() -> void:
-	for child in get_children():
-		if child.has_signal("car_passed"):
+	_connect_checkpoints(get_children())
+
+
+func connect_to_checkpoint_node(parent: Node) -> void:
+	## Call this for programmatically created LapCounters (AI cars).
+	_connect_checkpoints(parent.get_children())
+
+
+func get_race_progress() -> float:
+	## Comparable progress score: higher = further through the race.
+	if _pre_race:
+		return 0.0
+	if finished:
+		return float(total_laps * _checkpoint_count)
+	return float((current_lap - 1) * _checkpoint_count + _intermediate_crossed)
+
+
+func _process(delta: float) -> void:
+	if _timing:
+		_lap_timer += delta
+
+
+func _connect_checkpoints(nodes: Array) -> void:
+	for node in nodes:
+		if node.has_signal("car_passed"):
 			_checkpoint_count += 1
-			child.car_passed.connect(_on_checkpoint_passed)
-	print("LapCounter ready — %d checkpoints found" % _checkpoint_count)
-	# Don't emit lap_started here — wait for the car to cross checkpoint 0.
+			node.car_passed.connect(_on_checkpoint_passed)
 
 
-func _on_checkpoint_passed(index: int) -> void:
-	# Reject out-of-order crossings (prevents shortcuts)
+func _on_checkpoint_passed(index: int, car: Node) -> void:
+	if tracked_car != null and car != tracked_car:
+		return
 	if index != _next_expected:
 		return
 
 	checkpoint_crossed.emit(index)
 
 	if _pre_race:
-		# First crossing of the start line — begin lap 1
 		_pre_race = false
 		_next_expected = 1 % max(_checkpoint_count, 1)
+		_lap_timer = 0.0
+		_timing = true
 		lap_started.emit(current_lap)
 		return
 
 	_next_expected = (index + 1) % _checkpoint_count
 
 	if index == 0:
-		# Finish line crossed during a lap
 		if _intermediate_crossed >= _checkpoint_count - 1:
-			# All intermediate checkpoints were hit — valid lap
+			# Record lap time
+			if _lap_timer < best_lap_time:
+				best_lap_time = _lap_timer
+			_lap_timer = 0.0
 			if current_lap >= total_laps:
-				print("RACE FINISHED!")
+				finished = true
+				_timing = false
 				race_finished.emit()
 			else:
 				current_lap += 1
-				print("LAP %d / %d" % [current_lap, total_laps])
 				lap_completed.emit(current_lap - 1)
 				lap_started.emit(current_lap)
 		_intermediate_crossed = 0
